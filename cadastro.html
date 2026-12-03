@@ -283,14 +283,33 @@
         arquivos.push(documento);
       }
 
-      const tamanhoTotal = arquivos.reduce(
-        (total, arquivo) => total + arquivo.size, 0
-      );
+      const MB = 1024 * 1024;
 
-      if (tamanhoTotal > 2 * 1024 * 1024) {
-        mostrarMensagem("O tamanho total dos arquivos não pode ultrapassar 2 MB.", false);
-        return;
-      }
+const tamanhoFotos = [...fotos].reduce(
+  (total, foto) => total + foto.size, 0
+);
+
+const tamanhoPDF = documento ? documento.size : 0;
+
+const tamanhoTotal = tamanhoFotos + tamanhoPDF;
+
+// Limite conjunto das fotos: 10 MB
+if (tamanhoFotos > 10 * MB) {
+  mostrarMensagem("O tamanho total das fotos não pode ultrapassar 10 MB.", false);
+  return;
+}
+
+// Limite do documento PDF: 10 MB
+if (tamanhoPDF > 10 * MB) {
+  mostrarMensagem("O documento PDF não pode ultrapassar 10 MB.", false);
+  return;
+}
+
+// Limite geral: 20 MB
+if (tamanhoTotal > 20 * MB) {
+  mostrarMensagem("O tamanho total dos arquivos não pode ultrapassar 20 MB.", false);
+  return;
+}
 
       for (const foto of fotos) {
         if (!["image/jpeg", "image/png", "image/webp"].includes(foto.type)) {
