@@ -110,7 +110,65 @@
         .fechar-visualizador:hover {
             background: rgba(255,255,255,.3);
         }
+/* SETAS DE NAVEGAÇÃO DA GALERIA */
+.navegar-foto {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 58px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,.16);
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 2;
+    transition: background .2s ease;
+}
 
+.navegar-foto:hover {
+    background: rgba(255,255,255,.35);
+}
+
+.navegar-foto.anterior {
+    left: 18px;
+}
+
+.navegar-foto.proxima {
+    right: 18px;
+}
+
+/* CONTADOR DE FOTOGRAFIAS */
+.contador-fotos {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 14px;
+    background: rgba(0,0,0,.55);
+    padding: 7px 14px;
+    border-radius: 20px;
+}
+
+/* AJUSTE DAS SETAS NO CELULAR */
+@media (max-width: 600px) {
+    .navegar-foto {
+        width: 36px;
+        height: 48px;
+        font-size: 21px;
+        background: rgba(255,255,255,.22);
+    }
+
+    .navegar-foto.anterior {
+        left: 5px;
+    }
+
+    .navegar-foto.proxima {
+        right: 5px;
+    }
+}
         .link-arquivo {
             display: inline-block;
             margin-top: 12px;
