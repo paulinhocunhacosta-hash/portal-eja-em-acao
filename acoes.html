@@ -192,22 +192,38 @@
 
     <!-- VISUALIZADOR DE FOTOS -->
     <div
-        id="visualizadorFoto"
-        class="visualizador-foto"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Visualização ampliada da fotografia"
-        aria-hidden="true"
-    >
-        <button
-            type="button"
-            class="fechar-visualizador"
-            id="fecharVisualizador"
-            aria-label="Fechar fotografia"
-        >&times;</button>
+    id="visualizadorFoto"
+    class="visualizador-foto"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Visualização ampliada da fotografia"
+    aria-hidden="true"
+>
+    <button
+        type="button"
+        class="fechar-visualizador"
+        id="fecharVisualizador"
+        aria-label="Fechar fotografia"
+    >&times;</button>
 
-        <img id="imagemAmpliada" src="" alt="">
-    </div>
+    <button
+        type="button"
+        class="navegar-foto anterior"
+        id="fotoAnterior"
+        aria-label="Fotografia anterior"
+    >&#10094;</button>
+
+    <img id="imagemAmpliada" src="" alt="">
+
+    <button
+        type="button"
+        class="navegar-foto proxima"
+        id="fotoProxima"
+        aria-label="Próxima fotografia"
+    >&#10095;</button>
+
+    <span id="contadorFotos" class="contador-fotos"></span>
+</div>
 
     <footer>
         <p>© 2026 Portal EJA em Ação</p>
