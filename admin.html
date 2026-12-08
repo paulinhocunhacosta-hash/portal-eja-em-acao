@@ -1,198 +1,394 @@
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painel Administrativo | Portal EJA em Ação</title>
-<link rel="stylesheet" href="style.css">  <style>
+<link rel="stylesheet" href="style.css">
+
+<style>
 body {
-font-family: Arial, sans-serif;
-background: #f1f5f9;
-color: #333;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #333;
 }
 
 .painel {
-max-width: 1100px;
-margin: 35px auto;
-padding: 20px;
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 20px;
 }
 
 h2, h3 {
-color: #155e75;
+    color: #155e75;
 }
 
 .caixa {
-background: white;
-padding: 24px;
-margin: 20px 0;
-border-radius: 12px;
-box-shadow: 0 4px 14px rgba(0,0,0,.08);
+    background: white;
+    padding: 24px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.08);
 }
 
 label {
-display: block;
-margin: 14px 0 6px;
-font-weight: bold;
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: bold;
 }
 
-input {
-width: 100%;
-box-sizing: border-box;
-padding: 12px;
-border: 1px solid #cbd5e1;
-border-radius: 7px;
+input, textarea, select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
 }
 
 button {
-padding: 12px 18px;
-border: 0;
-border-radius: 7px;
-cursor: pointer;
-font-weight: bold;
-margin: 8px 8px 8px 0;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 8px 8px 8px 0;
 }
 
 button:disabled {
-opacity: .6;
-cursor: not-allowed;
+    opacity: .6;
+    cursor: not-allowed;
 }
 
 .principal {
-background: #155e75;
-color: white;
+    background: #155e75;
+    color: white;
 }
 
 .aprovar {
-background: #166534;
-color: white;
+    background: #166534;
+    color: white;
 }
 
 .rejeitar {
-background: #b91c1c;
-color: white;
+    background: #b91c1c;
+    color: white;
+}
+
+.editar {
+    background: #d97706;
+    color: white;
 }
 
 .sair {
-background: #475569;
-color: white;
+    background: #475569;
+    color: white;
 }
 
 .cartao {
-background: white;
-padding: 22px;
-margin: 20px 0;
-border-radius: 12px;
-box-shadow: 0 4px 14px rgba(0,0,0,.08);
-overflow-wrap: anywhere;
+    background: white;
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.08);
+    overflow-wrap: anywhere;
 }
 
 .cartao p {
-line-height: 1.6;
+    line-height: 1.6;
+}
+
+.cartao img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+    border-radius: 8px;
 }
 
 .mensagem {
-padding: 12px;
-margin-top: 15px;
-border-radius: 7px;
-line-height: 1.5;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 7px;
+    line-height: 1.5;
 }
 
 .aviso {
-background: #fef3c7;
-color: #92400e;
-padding: 14px;
-border-radius: 8px;
-line-height: 1.5;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 14px;
+    border-radius: 8px;
+    line-height: 1.5;
 }
 
 .voltar {
-display: inline-block;
-margin: 25px 0;
-color: #0e7490;
+    display: inline-block;
+    margin: 25px 0;
+    color: #0e7490;
 }
 
 .link-pdf {
-display: inline-block;
-color: #0e7490;
-font-weight: bold;
-margin: 8px 0;
+    display: inline-block;
+    color: #0e7490;
+    font-weight: bold;
+    margin: 8px 0;
 }
 
 [hidden] {
-display: none !important;
+    display: none !important;
 }
-</style></head><body><header class="cabecalho">
-<div class="logo">
-<h1>PORTAL EJA EM AÇÃO</h1>
-<p>Administração de ações, projetos e materiais</p>
+
+/* JANELA DE EDIÇÃO */
+
+.modal-edicao {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, .72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.conteudo-modal {
+    background: white;
+    width: 100%;
+    max-width: 650px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.25);
+}
+
+.conteudo-modal h2 {
+    margin-top: 0;
+}
+
+.acoes-modal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.botao-cancelar {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.ajuda-edicao {
+    background: #ecfeff;
+    color: #155e75;
+    padding: 12px;
+    border-radius: 8px;
+    line-height: 1.5;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+@media (max-width: 600px) {
+    .painel {
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .caixa, .cartao {
+        padding: 17px;
+    }
+
+    .conteudo-modal {
+        padding: 18px;
+    }
+
+    .acoes-modal button {
+        width: 100%;
+        margin: 4px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="cabecalho">
+    <div class="logo">
+        <h1>PORTAL EJA EM AÇÃO</h1>
+        <p>Administração de ações, projetos e materiais</p>
+    </div>
+</header>
+
+<main class="painel">
+
+    <section id="areaLogin" class="caixa">
+        <h2>Acesso administrativo</h2>
+        <p>Entre com seu e-mail e sua senha de administrador.</p>
+
+        <form id="formLogin">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" required autocomplete="username">
+
+            <label for="senha">Senha</label>
+            <input
+                type="password"
+                id="senha"
+                required
+                autocomplete="current-password"
+            >
+
+            <button type="submit" class="principal" id="botaoLogin">
+                Entrar no painel
+            </button>
+        </form>
+
+        <div id="mensagemLogin" class="mensagem" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="areaAdministrativa" hidden>
+
+        <div class="caixa">
+            <h2>Painel Administrativo</h2>
+            <p id="identificacao"></p>
+
+            <button type="button" class="sair" id="botaoSair">
+                Sair da conta
+            </button>
+        </div>
+
+        <div class="aviso">
+            Analise os cadastros recebidos antes de aprovar.
+            Somente os conteúdos aprovados serão disponibilizados na área pública do portal.
+        </div>
+
+        <section class="caixa">
+            <h2>Ações e Projetos</h2>
+            <p id="resumoAcoes">Carregando cadastros...</p>
+
+            <button type="button" class="principal" id="botaoAtualizarAcoes">
+                Atualizar ações
+            </button>
+
+            <div id="listaPendentes"></div>
+        </section>
+
+        <section class="caixa">
+            <h2>Materiais Pedagógicos</h2>
+            <p id="resumoMateriais">Carregando materiais...</p>
+
+            <button type="button" class="principal" id="botaoAtualizarMateriais">
+                Atualizar materiais
+            </button>
+
+            <div id="listaMateriais"></div>
+        </section>
+
+        <section class="caixa">
+            <h2>Gerenciamento de Escolas</h2>
+            <p>Cadastre e gerencie as escolas da rede municipal.</p>
+
+            <form id="formEscola">
+                <label for="nomeEscola">Nome da escola</label>
+                <input
+                    type="text"
+                    id="nomeEscola"
+                    placeholder="Digite o nome da escola"
+                    maxlength="150"
+                    required
+                >
+
+                <button type="submit" class="principal" id="botaoCadastrarEscola">
+                    Cadastrar escola
+                </button>
+            </form>
+
+            <div id="mensagemEscola" class="mensagem" role="status" aria-live="polite"></div>
+
+            <hr>
+
+            <h3>Escolas cadastradas</h3>
+            <p id="resumoEscolas">Carregando escolas...</p>
+
+            <button type="button" class="principal" id="botaoAtualizarEscolas">
+                Atualizar escolas
+            </button>
+
+            <div id="listaEscolas"></div>
+        </section>
+
+    </section>
+
+    <a class="voltar" href="index.html">← Voltar à página inicial</a>
+
+</main>
+
+<footer>
+    <p>© 2026 Portal EJA em Ação</p>
+</footer>
+
+<!-- JANELA DE EDIÇÃO DAS AÇÕES -->
+
+<div id="modalEdicao" class="modal-edicao" hidden>
+    <div class="conteudo-modal">
+
+        <h2>✏️ Editar ação cadastrada</h2>
+
+        <p>Corrija as informações necessárias e salve as alterações.</p>
+
+        <div class="ajuda-edicao">
+            As fotos, o documento PDF e a situação da publicação serão preservados.
+        </div>
+
+        <form id="formEditarAcao">
+
+            <label for="editarTitulo">Título da ação</label>
+            <input type="text" id="editarTitulo" maxlength="200" required>
+
+            <label for="editarProfessor">Nome do professor</label>
+            <input type="text" id="editarProfessor" maxlength="150" required>
+
+            <label for="editarEscola">Escola</label>
+            <select id="editarEscola" required>
+                <option value="">Carregando escolas...</option>
+            </select>
+
+            <label for="editarTurma">Turma</label>
+            <input type="text" id="editarTurma" maxlength="150">
+
+            <label for="editarData">Data da ação</label>
+            <input type="date" id="editarData" required>
+
+            <label for="editarDescricao">Descrição da ação</label>
+            <textarea id="editarDescricao" required></textarea>
+
+            <div id="mensagemEdicao" class="mensagem" role="status" aria-live="polite"></div>
+
+            <div class="acoes-modal">
+                <button type="submit" class="principal" id="botaoSalvarEdicao">
+                    Salvar alterações
+                </button>
+
+                <button type="button" class="botao-cancelar" id="botaoCancelarEdicao">
+                    Cancelar
+                </button>
+            </div>
+
+        </form>
+    </div>
 </div>
-</header><main class="painel">  <section id="areaLogin" class="caixa">
-<h2>Acesso administrativo</h2>
-<p>Entre com seu e-mail e sua senha de administrador.</p>    <form id="formLogin">
-<label for="email">E-mail</label>
-<input type="email" id="email" required autocomplete="username">
-<label for="senha">Senha</label>
-<input
-    type="password"
-    id="senha"
-    required
-    autocomplete="current-password"
->
 
-<button type="submit" class="principal" id="botaoLogin">
-    Entrar no painel
-</button>
-</form>
-    <div id="mensagemLogin" class="mensagem" role="status" aria-live="polite"></div>
-</section>
-  <section id="areaAdministrativa" hidden>
-  <div class="caixa">
-<h2>Painel Administrativo</h2>
-<p id="identificacao"></p>
-<button type="button" class="sair" id="botaoSair">
-Sair da conta
-</button>
-</div>
-    <div class="aviso">
-Analise os cadastros recebidos antes de aprovar.
-Somente os conteúdos aprovados serão disponibilizados na área pública do portal.
-</div>
-    <section class="caixa">
-<h2>Ações e Projetos</h2>
-<p id="resumoAcoes">Carregando cadastros...</p>
-      <button type="button" class="principal" id="botaoAtualizarAcoes">
-Atualizar ações
-</button>
-      <div id="listaPendentes"></div>
-</section>
-    <section class="caixa">
-<h2>Materiais Pedagógicos</h2>
-<p id="resumoMateriais">Carregando materiais...</p>
-      <button type="button" class="principal" id="botaoAtualizarMateriais">
-Atualizar materiais
-</button>
-      <div id="listaMateriais"></div>
-</section><section class="caixa">
-<h2>Gerenciamento de Escolas</h2>  <p>Cadastre e gerencie as escolas da rede municipal.</p>  <form id="formEscola">
-<label for="nomeEscola">Nome da escola</label><input
-type="text"
-id="nomeEscola"
-placeholder="Digite o nome da escola"
-maxlength="150"
-required
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 
-> 
-
-    <button type="submit" class="principal" id="botaoCadastrarEscola">
-Cadastrar escola
-</button>  </form>  <div id="mensagemEscola" class="mensagem"
-role="status" aria-live="polite"></div>  <hr>  <h3>Escolas cadastradas</h3>  <p id="resumoEscolas">Carregando escolas...</p>  <button type="button" class="principal" id="botaoAtualizarEscolas">
-Atualizar escolas
-</button>  <div id="listaEscolas"></div>
-</section>  </section>[← Voltar à página inicial](index.html)
-
-</main><footer>
-<p>© 2026 Portal EJA em Ação</p>
-</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script><script>
+<script>
 const areaLogin = document.getElementById("areaLogin");
 const areaAdministrativa = document.getElementById("areaAdministrativa");
 const formLogin = document.getElementById("formLogin");
@@ -210,611 +406,856 @@ const listaEscolas = document.getElementById("listaEscolas");
 const resumoEscolas = document.getElementById("resumoEscolas");
 const mensagemEscola = document.getElementById("mensagemEscola");
 
+const modalEdicao = document.getElementById("modalEdicao");
+const formEditarAcao = document.getElementById("formEditarAcao");
+const mensagemEdicao = document.getElementById("mensagemEdicao");
+
 let usuarioAtual = null;
+let acaoEmEdicao = null;
 
 function mensagem(elemento, texto, sucesso = false) {
-elemento.textContent = texto;
-elemento.style.background = sucesso ? "#dcfce7" : "#fee2e2";
-elemento.style.color = sucesso ? "#166534" : "#991b1b";
+    elemento.textContent = texto;
+    elemento.style.background = sucesso ? "#dcfce7" : "#fee2e2";
+    elemento.style.color = sucesso ? "#166534" : "#991b1b";
 }
 
 function criarTexto(tag, texto) {
-const elemento = document.createElement(tag);
-elemento.textContent = texto;
-return elemento;
+    const elemento = document.createElement(tag);
+    elemento.textContent = texto;
+    return elemento;
 }
 
 async function verificarAdministrador(usuario) {
-const { data, error } = await supabaseClient
-.from("administradores")
-.select("user_id")
-.eq("user_id", usuario.id)
-.maybeSingle();
+    const { data, error } = await supabaseClient
+        .from("administradores")
+        .select("user_id")
+        .eq("user_id", usuario.id)
+        .maybeSingle();
 
-if (error || !data) {
-await supabaseClient.auth.signOut();
-usuarioAtual = null;
-areaAdministrativa.hidden = true;
-areaLogin.hidden = false;
+    if (error || !data) {
+        await supabaseClient.auth.signOut();
 
-mensagem(
-mensagemLogin,
-"Esta conta não possui autorização para acessar o painel."
-);
+        usuarioAtual = null;
+        areaAdministrativa.hidden = true;
+        areaLogin.hidden = false;
 
-return false;
-}
+        mensagem(
+            mensagemLogin,
+            "Esta conta não possui autorização para acessar o painel."
+        );
 
-usuarioAtual = usuario;
-areaLogin.hidden = true;
-areaAdministrativa.hidden = false;
+        return false;
+    }
 
-document.getElementById("identificacao").textContent =
-"Administrador conectado: " + usuario.email;
+    usuarioAtual = usuario;
+    areaLogin.hidden = true;
+    areaAdministrativa.hidden = false;
 
-await Promise.all([
-carregarAcoes(),
-carregarMateriais(),
-carregarEscolas()
-]);
+    document.getElementById("identificacao").textContent =
+        "Administrador conectado: " + usuario.email;
 
-return true;
+    await Promise.all([
+        carregarAcoes(),
+        carregarMateriais(),
+        carregarEscolas()
+    ]);
+
+    return true;
 }
 
 formLogin.addEventListener("submit", async function(evento) {
-evento.preventDefault();
+    evento.preventDefault();
 
-const email = document.getElementById("email").value.trim();
-const senha = document.getElementById("senha").value;
+    const email = document.getElementById("email").value.trim();
+    const senha = document.getElementById("senha").value;
 
-const botao = document.getElementById("botaoLogin");
-botao.disabled = true;
-botao.textContent = "Verificando acesso...";
+    const botao = document.getElementById("botaoLogin");
 
-try {
-const { data, error } = await supabaseClient.auth.signInWithPassword({
-email,
-password: senha
+    botao.disabled = true;
+    botao.textContent = "Verificando acesso...";
+
+    try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email,
+            password: senha
+        });
+
+        if (error) throw error;
+
+        await verificarAdministrador(data.user);
+
+    } catch (erro) {
+        mensagem(
+            mensagemLogin,
+            "Não foi possível entrar. Confira seu e-mail e sua senha."
+        );
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "Entrar no painel";
+    }
 });
 
-if (error) throw error;
-
-await verificarAdministrador(data.user);
-
-} catch (erro) {
-mensagem(
-mensagemLogin,
-"Não foi possível entrar. Confira seu e-mail e sua senha."
-);
-} finally {
-botao.disabled = false;
-botao.textContent = "Entrar no painel";
-}
-});
 
 // GERENCIAMENTO DE AÇÕES E PROJETOS
 
-
 async function carregarAcoes() {
-  listaAcoes.replaceChildren();
-  resumoAcoes.textContent = "Carregando ações...";
+    listaAcoes.replaceChildren();
+    resumoAcoes.textContent = "Carregando ações...";
 
-  const { data, error } = await supabaseClient
-    .from("acoes")
-    .select("*")
-    .order("criado_em", { ascending: false });
+    const { data, error } = await supabaseClient
+        .from("acoes")
+        .select("*")
+        .order("criado_em", { ascending: false });
 
-  if (error) {
-    resumoAcoes.textContent = "Não foi possível carregar as ações.";
-    return;
-  }
-
-  const pendentes = data.filter(
-    acao => acao.status === "pendente"
-  );
-
-  resumoAcoes.textContent =
-    "Total de cadastros: " + data.length +
-    " | Aguardando aprovação: " + pendentes.length;
-
-  if (data.length === 0) {
-    listaAcoes.appendChild(
-      criarTexto("p", "Nenhuma ação foi recebida até o momento.")
-    );
-    return;
-  }
-
-  for (const acao of data) {
-    const cartao = document.createElement("article");
-    cartao.className = "cartao";
-
-    cartao.appendChild(criarTexto("h3", acao.titulo || "Sem título"));
-    cartao.appendChild(criarTexto("p", "Professor: " + (acao.professor || "")));
-    cartao.appendChild(criarTexto("p", "Escola: " + (acao.escola || "")));
-    cartao.appendChild(criarTexto("p", "Turma: " + (acao.turma || "Não informada")));
-
-    if (acao.data_acao) {
-      const dataFormatada = new Date(
-        acao.data_acao + "T12:00:00"
-      ).toLocaleDateString("pt-BR");
-
-      cartao.appendChild(criarTexto("p", "Data: " + dataFormatada));
+    if (error) {
+        resumoAcoes.textContent = "Não foi possível carregar as ações.";
+        return;
     }
 
-    cartao.appendChild(
-      criarTexto("p", "Descrição: " + (acao.descricao || ""))
+    const pendentes = data.filter(
+        acao => acao.status === "pendente"
     );
 
-    // Exibição das fotos
-    if (Array.isArray(acao.fotos) && acao.fotos.length > 0) {
-      cartao.appendChild(criarTexto("h4", "Fotos anexadas:"));
+    resumoAcoes.textContent =
+        "Total de cadastros: " + data.length +
+        " | Aguardando aprovação: " + pendentes.length;
 
-      for (const caminhoFoto of acao.fotos) {
-        const { data: foto, error: erroFoto } =
-          await supabaseClient.storage
-            .from("arquivos")
-            .createSignedUrl(caminhoFoto, 3600);
-
-        if (erroFoto || !foto?.signedUrl) {
-          cartao.appendChild(
-            criarTexto("p", "Não foi possível carregar uma foto.")
-          );
-          continue;
-        }
-
-        const imagem = document.createElement("img");
-        imagem.src = foto.signedUrl;
-        imagem.alt = "Foto da ação";
-        imagem.style.maxWidth = "100%";
-        imagem.style.height = "auto";
-        imagem.style.marginBottom = "10px";
-
-        cartao.appendChild(imagem);
-      }
-    }
-
-    // Exibição do PDF
-    if (acao.documento_url) {
-      const { data: arquivo, error: erroArquivo } =
-        await supabaseClient.storage
-          .from("arquivos")
-          .createSignedUrl(acao.documento_url, 3600);
-
-      if (!erroArquivo && arquivo?.signedUrl) {
-        const linkPDF = document.createElement("a");
-        linkPDF.href = arquivo.signedUrl;
-        linkPDF.target = "_blank";
-        linkPDF.rel = "noopener noreferrer";
-        linkPDF.textContent = "Abrir ou baixar PDF";
-
-        cartao.appendChild(linkPDF);
-      } else {
-        cartao.appendChild(
-          criarTexto("p", "Não foi possível carregar o PDF.")
+    if (data.length === 0) {
+        listaAcoes.appendChild(
+            criarTexto("p", "Nenhuma ação foi recebida até o momento.")
         );
-      }
+        return;
     }
 
-    cartao.appendChild(
-      criarTexto("p", "Situação: " + acao.status)
-    );
+    for (const acao of data) {
+        const cartao = document.createElement("article");
+        cartao.className = "cartao";
 
-    if (acao.status === "pendente") {
-      const botaoAprovar = criarTexto("button", "Aprovar publicação");
-      botaoAprovar.type = "button";
-      botaoAprovar.className = "aprovar";
+        cartao.appendChild(
+            criarTexto("h3", acao.titulo || "Sem título")
+        );
 
-      botaoAprovar.addEventListener("click", function() {
-        alterarStatusAcao(acao.id, "aprovada");
-      });
+        cartao.appendChild(
+            criarTexto("p", "Professor: " + (acao.professor || ""))
+        );
 
-      const botaoRejeitar = criarTexto("button", "Rejeitar cadastro");
-      botaoRejeitar.type = "button";
-      botaoRejeitar.className = "rejeitar";
+        cartao.appendChild(
+            criarTexto("p", "Escola: " + (acao.escola || ""))
+        );
 
-      botaoRejeitar.addEventListener("click", function() {
-        if (confirm("Deseja realmente rejeitar esta ação?")) {
-          alterarStatusAcao(acao.id, "rejeitada");
+        cartao.appendChild(
+            criarTexto("p", "Turma: " + (acao.turma || "Não informada"))
+        );
+
+        if (acao.data_acao) {
+            const dataFormatada = new Date(
+                acao.data_acao + "T12:00:00"
+            ).toLocaleDateString("pt-BR");
+
+            cartao.appendChild(
+                criarTexto("p", "Data: " + dataFormatada)
+            );
         }
-      });
 
-      cartao.appendChild(botaoAprovar);
-      cartao.appendChild(botaoRejeitar);
+        cartao.appendChild(
+            criarTexto("p", "Descrição: " + (acao.descricao || ""))
+        );
+
+        // EXIBIÇÃO DAS FOTOS
+
+        if (Array.isArray(acao.fotos) && acao.fotos.length > 0) {
+            cartao.appendChild(
+                criarTexto("h4", "Fotos anexadas:")
+            );
+
+            for (const caminhoFoto of acao.fotos) {
+                const { data: foto, error: erroFoto } =
+                    await supabaseClient.storage
+                        .from("arquivos")
+                        .createSignedUrl(caminhoFoto, 3600);
+
+                if (erroFoto || !foto?.signedUrl) {
+                    cartao.appendChild(
+                        criarTexto("p", "Não foi possível carregar uma foto.")
+                    );
+                    continue;
+                }
+
+                const imagem = document.createElement("img");
+                imagem.src = foto.signedUrl;
+                imagem.alt = "Foto da ação";
+
+                cartao.appendChild(imagem);
+            }
+        }
+
+        // EXIBIÇÃO DO PDF
+
+        if (acao.documento_url) {
+            const { data: arquivo, error: erroArquivo } =
+                await supabaseClient.storage
+                    .from("arquivos")
+                    .createSignedUrl(acao.documento_url, 3600);
+
+            if (!erroArquivo && arquivo?.signedUrl) {
+                const linkPDF = document.createElement("a");
+
+                linkPDF.className = "link-pdf";
+                linkPDF.href = arquivo.signedUrl;
+                linkPDF.target = "_blank";
+                linkPDF.rel = "noopener noreferrer";
+                linkPDF.textContent = "Abrir ou baixar PDF";
+
+                cartao.appendChild(linkPDF);
+
+            } else {
+                cartao.appendChild(
+                    criarTexto("p", "Não foi possível carregar o PDF.")
+                );
+            }
+        }
+
+        cartao.appendChild(
+            criarTexto("p", "Situação: " + acao.status)
+        );
+
+        // BOTÃO EDITAR AÇÃO
+
+        const botaoEditar = criarTexto("button", "✏️ Editar ação");
+        botaoEditar.type = "button";
+        botaoEditar.className = "editar";
+
+        botaoEditar.addEventListener("click", function() {
+            abrirEdicaoAcao(acao);
+        });
+
+        cartao.appendChild(botaoEditar);
+
+        // APROVAR E REJEITAR
+
+        if (acao.status === "pendente") {
+            const botaoAprovar = criarTexto("button", "Aprovar publicação");
+            botaoAprovar.type = "button";
+            botaoAprovar.className = "aprovar";
+
+            botaoAprovar.addEventListener("click", function() {
+                alterarStatusAcao(acao.id, "aprovada");
+            });
+
+            const botaoRejeitar = criarTexto("button", "Rejeitar cadastro");
+            botaoRejeitar.type = "button";
+            botaoRejeitar.className = "rejeitar";
+
+            botaoRejeitar.addEventListener("click", function() {
+                if (confirm("Deseja realmente rejeitar esta ação?")) {
+                    alterarStatusAcao(acao.id, "rejeitada");
+                }
+            });
+
+            cartao.appendChild(botaoAprovar);
+            cartao.appendChild(botaoRejeitar);
+        }
+
+        listaAcoes.appendChild(cartao);
+    }
+}
+
+
+// ABRIR JANELA DE EDIÇÃO
+
+async function abrirEdicaoAcao(acao) {
+    if (!usuarioAtual) return;
+
+    acaoEmEdicao = acao;
+
+    mensagemEdicao("", "");
+
+    document.getElementById("editarTitulo").value = acao.titulo || "";
+    document.getElementById("editarProfessor").value = acao.professor || "";
+    document.getElementById("editarTurma").value = acao.turma || "";
+    document.getElementById("editarData").value = acao.data_acao || "";
+    document.getElementById("editarDescricao").value = acao.descricao || "";
+
+    const seletorEscola = document.getElementById("editarEscola");
+
+    seletorEscola.replaceChildren();
+
+    const opcaoInicial = document.createElement("option");
+    opcaoInicial.value = "";
+    opcaoInicial.textContent = "Carregando escolas...";
+    seletorEscola.appendChild(opcaoInicial);
+
+    modalEdicao.hidden = false;
+
+    const { data: escolas, error } = await supabaseClient
+        .from("escolas")
+        .select("id, nome")
+        .order("nome", { ascending: true });
+
+    if (error) {
+        mensagem(
+            mensagemEdicao,
+            "Não foi possível carregar as escolas. Tente novamente."
+        );
+        return;
     }
 
-    listaAcoes.appendChild(cartao);
-  }
+    seletorEscola.replaceChildren();
+
+    const opcaoEscolha = document.createElement("option");
+    opcaoEscolha.value = "";
+    opcaoEscolha.textContent = "Selecione a escola";
+    seletorEscola.appendChild(opcaoEscolha);
+
+    let escolaAtualEncontrada = false;
+
+    escolas.forEach(escola => {
+        const opcao = document.createElement("option");
+
+        opcao.value = escola.id;
+        opcao.textContent = escola.nome;
+
+        if (
+            (acao.escola_id && escola.id === acao.escola_id) ||
+            (!acao.escola_id && escola.nome === acao.escola)
+        ) {
+            opcao.selected = true;
+            escolaAtualEncontrada = true;
+        }
+
+        seletorEscola.appendChild(opcao);
+    });
+
+    // Preserva a escola antiga caso ela não esteja mais cadastrada.
+
+    if (!escolaAtualEncontrada && acao.escola) {
+        const opcaoAntiga = document.createElement("option");
+
+        opcaoAntiga.value = acao.escola_id || "__escola_atual__";
+        opcaoAntiga.textContent = acao.escola + " (atual)";
+        opcaoAntiga.selected = true;
+
+        seletorEscola.appendChild(opcaoAntiga);
+    }
+
+    document.getElementById("editarTitulo").focus();
 }
+
+
+// SALVAR EDIÇÃO DA AÇÃO
+
+formEditarAcao.addEventListener("submit", async function(evento) {
+    evento.preventDefault();
+
+    if (!usuarioAtual || !acaoEmEdicao) return;
+
+    const titulo = document.getElementById("editarTitulo").value.trim();
+    const professor = document.getElementById("editarProfessor").value.trim();
+    const turma = document.getElementById("editarTurma").value.trim();
+    const dataAcao = document.getElementById("editarData").value;
+    const descricao = document.getElementById("editarDescricao").value.trim();
+
+    const seletorEscola = document.getElementById("editarEscola");
+    const escolaSelecionada = seletorEscola.options[seletorEscola.selectedIndex];
+
+    if (!titulo || !professor || !dataAcao || !descricao || !seletorEscola.value) {
+        mensagem(
+            mensagemEdicao,
+            "Preencha todos os campos obrigatórios."
+        );
+        return;
+    }
+
+    const nomeEscola = escolaSelecionada.dataset.nome ||
+        escolaSelecionada.textContent.replace(" (atual)", "");
+
+    let escolaId = acaoEmEdicao.escola_id || null;
+
+    if (seletorEscola.value !== "__escola_atual__") {
+        escolaId = seletorEscola.value;
+    }
+
+    const atualizacao = {
+        titulo: titulo,
+        professor: professor,
+        escola: nomeEscola,
+        escola_id: escolaId,
+        turma: turma,
+        data_acao: dataAcao,
+        descricao: descricao
+    };
+
+    const botao = document.getElementById("botaoSalvarEdicao");
+
+    botao.disabled = true;
+    botao.textContent = "Salvando alterações...";
+
+    try {
+        const { error } = await supabaseClient
+            .from("acoes")
+            .update(atualizacao)
+            .eq("id", acaoEmEdicao.id);
+
+        if (error) throw error;
+
+        mensagem(
+            mensagemEdicao,
+            "Ação atualizada com sucesso!",
+            true
+        );
+
+        botao.textContent = "Atualizado!";
+
+        acaoEmEdicao = null;
+
+        setTimeout(async function() {
+            modalEdicao.hidden = true;
+            await carregarAcoes();
+        }, 900);
+
+    } catch (erro) {
+        console.error("Erro ao editar ação:", erro);
+
+        mensagem(
+            mensagemEdicao,
+            "Não foi possível salvar as alterações. Verifique as permissões do Supabase."
+        );
+
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "Salvar alterações";
+    }
+});
+
+
+// CANCELAR EDIÇÃO
+
+document.getElementById("botaoCancelarEdicao").addEventListener(
+    "click",
+    function() {
+        modalEdicao.hidden = true;
+        acaoEmEdicao = null;
+        formEditarAcao.reset();
+        mensagemEdicao("", "");
+    }
+);
+
+
+// FECHAR JANELA AO CLICAR FORA
+
+modalEdicao.addEventListener("click", function(evento) {
+    if (evento.target === modalEdicao) {
+        modalEdicao.hidden = true;
+        acaoEmEdicao = null;
+        formEditarAcao.reset();
+    }
+});
 
 
 async function alterarStatusAcao(id, novoStatus) {
-if (!usuarioAtual) return;
+    if (!usuarioAtual) return;
 
-const confirmou = novoStatus === "aprovada"
-? confirm("Deseja aprovar esta ação para publicação?")
-: true;
+    const confirmou = novoStatus === "aprovada"
+        ? confirm("Deseja aprovar esta ação para publicação?")
+        : true;
 
-if (!confirmou) return;
+    if (!confirmou) return;
 
-const { error } = await supabaseClient
-.from("acoes")
-.update({ status: novoStatus })
-.eq("id", id);
+    const { error } = await supabaseClient
+        .from("acoes")
+        .update({ status: novoStatus })
+        .eq("id", id);
 
-if (error) {
-alert("Não foi possível atualizar a ação. Verifique as permissões.");
-return;
+    if (error) {
+        alert("Não foi possível atualizar a ação. Verifique as permissões.");
+        return;
+    }
+
+    alert(
+        novoStatus === "aprovada"
+            ? "Ação aprovada com sucesso!"
+            : "Cadastro rejeitado."
+    );
+
+    await carregarAcoes();
 }
 
-alert(
-novoStatus === "aprovada"
-? "Ação aprovada com sucesso!"
-: "Cadastro rejeitado."
-);
-
-await carregarAcoes();
-}
 
 // GERENCIAMENTO DE MATERIAIS PEDAGÓGICOS
 
 async function carregarMateriais() {
-listaMateriais.replaceChildren();
-resumoMateriais.textContent = "Carregando materiais...";
+    listaMateriais.replaceChildren();
+    resumoMateriais.textContent = "Carregando materiais...";
 
-const { data, error } = await supabaseClient
-.from("materiais")
-.select("*")
-.order("criado_em", { ascending: false });
+    const { data, error } = await supabaseClient
+        .from("materiais")
+        .select("*")
+        .order("criado_em", { ascending: false });
 
-if (error) {
-resumoMateriais.textContent =
-"Não foi possível carregar os materiais. Verifique as permissões da tabela.";
-return;
+    if (error) {
+        resumoMateriais.textContent =
+            "Não foi possível carregar os materiais. Verifique as permissões da tabela.";
+        return;
+    }
+
+    const pendentes = data.filter(
+        material => material.status === "pendente"
+    );
+
+    resumoMateriais.textContent =
+        "Total de materiais: " + data.length +
+        " | Aguardando aprovação: " + pendentes.length;
+
+    if (data.length === 0) {
+        listaMateriais.appendChild(
+            criarTexto("p", "Nenhum material foi recebido até o momento.")
+        );
+        return;
+    }
+
+    for (const material of data) {
+        const cartao = document.createElement("article");
+        cartao.className = "cartao";
+
+        cartao.appendChild(
+            criarTexto("h3", material.titulo || "Material sem título")
+        );
+
+        cartao.appendChild(
+            criarTexto("p", "Categoria: " + (material.categoria || "Não informada"))
+        );
+
+        cartao.appendChild(
+            criarTexto("p", "Descrição: " + (material.descricao || ""))
+        );
+
+        cartao.appendChild(
+            criarTexto("p", "Situação: " + material.status)
+        );
+
+        if (material.criado_em) {
+            const dataFormatada = new Date(
+                material.criado_em
+            ).toLocaleString("pt-BR");
+
+            cartao.appendChild(
+                criarTexto("p", "Recebido em: " + dataFormatada)
+            );
+        }
+
+        if (material.arquivo_url) {
+            const { data: arquivo, error: erroArquivo } =
+                await supabaseClient.storage
+                    .from("arquivos")
+                    .createSignedUrl(material.arquivo_url, 3600);
+
+            if (!erroArquivo && arquivo) {
+                const link = document.createElement("a");
+
+                link.className = "link-pdf";
+                link.href = arquivo.signedUrl;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = "📄 Visualizar PDF";
+
+                cartao.appendChild(link);
+
+            } else {
+                cartao.appendChild(
+                    criarTexto("p", "Não foi possível gerar o acesso ao PDF.")
+                );
+            }
+        }
+
+        if (material.status === "pendente") {
+            const botaoAprovar = criarTexto("button", "Aprovar material");
+            botaoAprovar.type = "button";
+            botaoAprovar.className = "aprovar";
+
+            botaoAprovar.addEventListener("click", function() {
+                alterarStatusMaterial(material.id, "aprovado");
+            });
+
+            const botaoRejeitar = criarTexto("button", "Rejeitar material");
+            botaoRejeitar.type = "button";
+            botaoRejeitar.className = "rejeitar";
+
+            botaoRejeitar.addEventListener("click", function() {
+                if (confirm("Deseja realmente rejeitar este material?")) {
+                    alterarStatusMaterial(material.id, "rejeitado");
+                }
+            });
+
+            cartao.appendChild(botaoAprovar);
+            cartao.appendChild(botaoRejeitar);
+        }
+
+        listaMateriais.appendChild(cartao);
+    }
 }
 
-const pendentes = data.filter(
-material => material.status === "pendente"
-);
-
-resumoMateriais.textContent =
-"Total de materiais: " + data.length +
-" | Aguardando aprovação: " + pendentes.length;
-
-if (data.length === 0) {
-listaMateriais.appendChild(
-criarTexto("p", "Nenhum material foi recebido até o momento.")
-);
-return;
-}
-
-for (const material of data) {
-const cartao = document.createElement("article");
-cartao.className = "cartao";
-
-cartao.appendChild(
-criarTexto("h3", material.titulo || "Material sem título")
-);
-
-cartao.appendChild(
-criarTexto("p", "Categoria: " + (material.categoria || "Não informada"))
-);
-
-cartao.appendChild(
-criarTexto("p", "Descrição: " + (material.descricao || ""))
-);
-
-cartao.appendChild(
-criarTexto("p", "Situação: " + material.status)
-);
-
-if (material.criado_em) {
-const dataFormatada = new Date(
-material.criado_em
-).toLocaleString("pt-BR");
-
-cartao.appendChild(
-criarTexto("p", "Recebido em: " + dataFormatada)
-);
-}
-
-if (material.arquivo_url) {
-const { data: arquivo, error: erroArquivo } =
-await supabaseClient.storage
-.from("arquivos")
-.createSignedUrl(material.arquivo_url, 3600);
-
-if (!erroArquivo && arquivo) {
-const link = document.createElement("a");
-link.className = "link-pdf";
-link.href = arquivo.signedUrl;
-link.target = "_blank";
-link.rel = "noopener noreferrer";
-link.textContent = "📄 Visualizar PDF";
-
-cartao.appendChild(link);
-} else {
-cartao.appendChild(
-criarTexto("p", "Não foi possível gerar o acesso ao PDF.")
-);
-}
-}
-
-if (material.status === "pendente") {
-const botaoAprovar = criarTexto("button", "Aprovar material");
-botaoAprovar.type = "button";
-botaoAprovar.className = "aprovar";
-
-botaoAprovar.addEventListener("click", function() {
-alterarStatusMaterial(material.id, "aprovado");
-});
-
-const botaoRejeitar = criarTexto("button", "Rejeitar material");
-botaoRejeitar.type = "button";
-botaoRejeitar.className = "rejeitar";
-
-botaoRejeitar.addEventListener("click", function() {
-if (confirm("Deseja realmente rejeitar este material?")) {
-alterarStatusMaterial(material.id, "rejeitado");
-}
-});
-
-cartao.appendChild(botaoAprovar);
-cartao.appendChild(botaoRejeitar);
-}
-
-listaMateriais.appendChild(cartao);
-}
-}
 
 async function alterarStatusMaterial(id, novoStatus) {
-if (!usuarioAtual) return;
+    if (!usuarioAtual) return;
 
-if (novoStatus === "aprovado") {
-const confirmou = confirm(
-"Deseja aprovar este material para publicação na área pública?"
-);
+    if (novoStatus === "aprovado") {
+        const confirmou = confirm(
+            "Deseja aprovar este material para publicação na área pública?"
+        );
 
-if (!confirmou) return;
+        if (!confirmou) return;
+    }
+
+    const { error } = await supabaseClient
+        .from("materiais")
+        .update({ status: novoStatus })
+        .eq("id", id);
+
+    if (error) {
+        alert(
+            "Não foi possível atualizar o material. Verifique as permissões da tabela."
+        );
+        return;
+    }
+
+    alert(
+        novoStatus === "aprovado"
+            ? "Material aprovado! Ele poderá aparecer na página pública."
+            : "Material rejeitado."
+    );
+
+    await carregarMateriais();
 }
 
-const { error } = await supabaseClient
-.from("materiais")
-.update({ status: novoStatus })
-.eq("id", id);
-
-if (error) {
-alert(
-"Não foi possível atualizar o material. Verifique as permissões da tabela."
-);
-return;
-}
-
-alert(
-novoStatus === "aprovado"
-? "Material aprovado! Ele poderá aparecer na página pública."
-: "Material rejeitado."
-);
-
-await carregarMateriais();
-}
 
 // GERENCIAMENTO DE ESCOLAS
 
 async function carregarEscolas() {
-listaEscolas.replaceChildren();
-resumoEscolas.textContent = "Carregando escolas...";
+    listaEscolas.replaceChildren();
+    resumoEscolas.textContent = "Carregando escolas...";
 
-const { data, error } = await supabaseClient
-.from("escolas")
-.select("*")
-.order("nome", { ascending: true });
+    const { data, error } = await supabaseClient
+        .from("escolas")
+        .select("*")
+        .order("nome", { ascending: true });
 
-if (error) {
-resumoEscolas.textContent = "Erro ao carregar escolas.";
-return;
+    if (error) {
+        resumoEscolas.textContent = "Erro ao carregar escolas.";
+        return;
+    }
+
+    resumoEscolas.textContent =
+        "Total de escolas cadastradas: " + data.length;
+
+    if (data.length === 0) {
+        listaEscolas.appendChild(
+            criarTexto("p", "Nenhuma escola cadastrada.")
+        );
+        return;
+    }
+
+    data.forEach(escola => {
+        const cartao = document.createElement("article");
+        cartao.className = "cartao";
+
+        cartao.appendChild(
+            criarTexto("h3", escola.nome)
+        );
+
+        const botaoEditar = criarTexto("button", "Editar");
+        botaoEditar.type = "button";
+        botaoEditar.className = "principal";
+
+        botaoEditar.addEventListener("click", async function() {
+            const novoNome = prompt(
+                "Digite o novo nome da escola:",
+                escola.nome
+            );
+
+            if (novoNome === null) return;
+
+            const nome = novoNome.trim();
+
+            if (!nome) {
+                alert("O nome da escola não pode ficar vazio.");
+                return;
+            }
+
+            const { error } = await supabaseClient
+                .from("escolas")
+                .update({ nome: nome })
+                .eq("id", escola.id);
+
+            if (error) {
+                alert(
+                    error.code === "23505"
+                        ? "Já existe uma escola com esse nome."
+                        : "Não foi possível editar a escola."
+                );
+                return;
+            }
+
+            alert("Escola atualizada com sucesso!");
+            await carregarEscolas();
+        });
+
+        const botaoExcluir = criarTexto("button", "Excluir");
+        botaoExcluir.type = "button";
+        botaoExcluir.className = "rejeitar";
+
+        botaoExcluir.addEventListener("click", async function() {
+            const confirmou = confirm(
+                "Deseja realmente excluir a escola " + escola.nome + "?"
+            );
+
+            if (!confirmou) return;
+
+            const { error } = await supabaseClient
+                .from("escolas")
+                .delete()
+                .eq("id", escola.id);
+
+            if (error) {
+                alert("Não foi possível excluir a escola.");
+                return;
+            }
+
+            alert("Escola excluída com sucesso!");
+            await carregarEscolas();
+        });
+
+        cartao.appendChild(botaoEditar);
+        cartao.appendChild(botaoExcluir);
+
+        listaEscolas.appendChild(cartao);
+    });
 }
 
-resumoEscolas.textContent =
-"Total de escolas cadastradas: " + data.length;
-
-if (data.length === 0) {
-listaEscolas.appendChild(
-criarTexto("p", "Nenhuma escola cadastrada.")
-);
-return;
-}
-
-data.forEach(escola => {
-const cartao = document.createElement("article");
-cartao.className = "cartao";
-
-cartao.appendChild(
-criarTexto("h3", escola.nome)
-);
-
-const botaoEditar = criarTexto("button", "Editar");
-botaoEditar.type = "button";
-botaoEditar.className = "principal";
-
-botaoEditar.addEventListener("click", async function() {
-const novoNome = prompt(
-"Digite o novo nome da escola:",
-escola.nome
-);
-
-if (novoNome === null) return;
-
-const nome = novoNome.trim();
-
-if (!nome) {
-alert("O nome da escola não pode ficar vazio.");
-return;
-}
-
-const { error } = await supabaseClient
-.from("escolas")
-.update({ nome: nome })
-.eq("id", escola.id);
-
-if (error) {
-alert(
-error.code === "23505"
-? "Já existe uma escola com esse nome."
-: "Não foi possível editar a escola."
-);
-return;
-}
-
-alert("Escola atualizada com sucesso!");
-await carregarEscolas();
-});
-
-const botaoExcluir = criarTexto("button", "Excluir");
-botaoExcluir.type = "button";
-botaoExcluir.className = "rejeitar";
-
-botaoExcluir.addEventListener("click", async function() {
-const confirmou = confirm(
-"Deseja realmente excluir a escola " + escola.nome + "?"
-);
-
-if (!confirmou) return;
-
-const { error } = await supabaseClient
-.from("escolas")
-.delete()
-.eq("id", escola.id);
-
-if (error) {
-alert("Não foi possível excluir a escola.");
-return;
-}
-
-alert("Escola excluída com sucesso!");
-await carregarEscolas();
-});
-
-cartao.appendChild(botaoEditar);
-cartao.appendChild(botaoExcluir);
-
-listaEscolas.appendChild(cartao);
-});
-}
 
 // CADASTRAR ESCOLA
 
 formEscola.addEventListener("submit", async function(evento) {
-evento.preventDefault();
+    evento.preventDefault();
 
-if (!usuarioAtual) return;
+    if (!usuarioAtual) return;
 
-const nome = nomeEscola.value.trim();
+    const nome = nomeEscola.value.trim();
 
-if (!nome) {
-mensagem(mensagemEscola, "Digite o nome da escola.");
-return;
-}
+    if (!nome) {
+        mensagem(mensagemEscola, "Digite o nome da escola.");
+        return;
+    }
 
-const botao = document.getElementById("botaoCadastrarEscola");
+    const botao = document.getElementById("botaoCadastrarEscola");
 
-botao.disabled = true;
-botao.textContent = "Cadastrando...";
+    botao.disabled = true;
+    botao.textContent = "Cadastrando...";
 
-try {
-const { error } = await supabaseClient
-.from("escolas")
-.insert([{ nome: nome }]);
+    try {
+        const { error } = await supabaseClient
+            .from("escolas")
+            .insert([{ nome: nome }]);
 
-if (error) {
-if (error.code === "23505") {
-mensagem(
-mensagemEscola,
-"Essa escola já está cadastrada."
-);
-return;
-}
+        if (error) {
+            if (error.code === "23505") {
+                mensagem(
+                    mensagemEscola,
+                    "Essa escola já está cadastrada."
+                );
+                return;
+            }
 
-throw error;
-}
+            throw error;
+        }
 
-mensagem(
-mensagemEscola,
-"Escola cadastrada com sucesso!",
-true
-);
+        mensagem(
+            mensagemEscola,
+            "Escola cadastrada com sucesso!",
+            true
+        );
 
-formEscola.reset();
+        formEscola.reset();
 
-await carregarEscolas();
+        await carregarEscolas();
 
-} catch (erro) {
-console.error("Erro ao cadastrar escola:", erro);
+    } catch (erro) {
+        console.error("Erro ao cadastrar escola:", erro);
 
-mensagem(
-mensagemEscola,
-"Não foi possível cadastrar a escola. Verifique as permissões."
-);
-} finally {
-botao.disabled = false;
-botao.textContent = "Cadastrar escola";
-}
+        mensagem(
+            mensagemEscola,
+            "Não foi possível cadastrar a escola. Verifique as permissões."
+        );
+
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "Cadastrar escola";
+    }
 });
+
 
 // ATUALIZAÇÃO DAS LISTAS
 
 document.getElementById("botaoAtualizarAcoes").addEventListener(
-"click",
-carregarAcoes
+    "click",
+    carregarAcoes
 );
+
 document.getElementById("botaoAtualizarEscolas").addEventListener(
-"click",
-carregarEscolas
+    "click",
+    carregarEscolas
 );
+
 document.getElementById("botaoAtualizarMateriais").addEventListener(
-"click",
-carregarMateriais
+    "click",
+    carregarMateriais
 );
+
 
 // SAIR DO PAINEL
 
 document.getElementById("botaoSair").addEventListener(
-"click",
-async function() {
-await supabaseClient.auth.signOut();
+    "click",
+    async function() {
+        await supabaseClient.auth.signOut();
 
-usuarioAtual = null;
-areaAdministrativa.hidden = true;
-areaLogin.hidden = false;
+        usuarioAtual = null;
+        areaAdministrativa.hidden = true;
+        areaLogin.hidden = false;
 
-formLogin.reset();
-listaAcoes.replaceChildren();
-listaMateriais.replaceChildren();
-listaEscolas.replaceChildren();
-resumoAcoes.textContent = "";
-resumoMateriais.textContent = "";
-mensagemLogin.textContent = "";
-}
+        formLogin.reset();
+
+        listaAcoes.replaceChildren();
+        listaMateriais.replaceChildren();
+        listaEscolas.replaceChildren();
+
+        resumoAcoes.textContent = "";
+        resumoMateriais.textContent = "";
+        mensagemLogin.textContent = "";
+    }
 );
+
 
 // VERIFICAR SESSÃO EXISTENTE
 
 async function iniciarPainel() {
-  const { data, error } = await supabaseClient.auth.getSession();
+    const { data, error } = await supabaseClient.auth.getSession();
 
-  if (error) {
-    console.error("Erro ao verificar sessão:", error);
-    return;
-  }
+    if (error) {
+        console.error("Erro ao verificar sessão:", error);
+        return;
+    }
 
-  if (data.session) {
-    await verificarAdministrador(data.session.user);
-  } else {
-    usuarioAtual = null;
-    areaAdministrativa.hidden = true;
-    areaLogin.hidden = false;
-  }
+    if (data.session) {
+        await verificarAdministrador(data.session.user);
+    } else {
+        usuarioAtual = null;
+        areaAdministrativa.hidden = true;
+        areaLogin.hidden = false;
+    }
 }
 
 iniciarPainel();
-</script></body>
+
+</script>
+</body>
 </html>
