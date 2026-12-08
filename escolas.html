@@ -4,49 +4,361 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Escolas | Portal EJA em Ação</title>
+<title>Escolas da Rede | Portal EJA em Ação</title>
 <link rel="stylesheet" href="style.css">
 
 <style>
-.pagina-escolas{
-max-width:1100px;
-margin:40px auto;
-padding:20px;
+/* CONFIGURAÇÃO GERAL */
+body {
+    background: #eef6f8;
 }
 
-.grade-escolas{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:22px;
-margin-top:25px;
+.pagina-escolas {
+    max-width: 1180px;
+    margin: 35px auto 50px;
+    padding: 22px;
 }
 
-.cartao-escola{
-background:#fff;
-padding:22px;
-border-radius:12px;
-box-shadow:0 4px 14px rgba(0,0,0,.08);
-cursor:pointer;
-transition:.3s;
+/* BANNER EXCLUSIVO DA PÁGINA */
+.banner-escolas {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    min-height: 250px;
+    padding: 35px 40px;
+    margin-bottom: 35px;
+    overflow: hidden;
+    border-radius: 23px;
+    background: linear-gradient(120deg, #155e75 0%, #0d9488 100%);
+    box-shadow: 0 12px 30px rgba(21,94,117,.17);
 }
 
-.cartao-escola:hover{
-transform:translateY(-4px);
+.banner-escolas::before,
+.banner-escolas::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
 }
 
-.cartao-escola h3{
-color:#155e75;
-margin-bottom:10px;
+.banner-escolas::before {
+    width: 280px;
+    height: 280px;
+    top: -150px;
+    right: 15%;
+    background: rgba(255,255,255,.10);
 }
 
-.cartao-escola p{
-line-height:1.6;
+.banner-escolas::after {
+    width: 230px;
+    height: 230px;
+    right: -75px;
+    bottom: -140px;
+    background: rgba(245,158,11,.22);
 }
 
-.mensagem-escolas{
-padding:20px;
-text-align:center;
-line-height:1.6;
+.banner-escolas-texto {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 480px;
+    max-width: 650px;
+}
+
+.banner-etiqueta-escolas {
+    display: inline-block;
+    padding: 7px 13px;
+    margin-bottom: 13px;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 30px;
+    background: rgba(255,255,255,.15);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.banner-escolas h2 {
+    margin: 0 0 13px;
+    color: #fff;
+    font-size: clamp(27px, 4vw, 37px);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.banner-escolas-texto p {
+    max-width: 570px;
+    margin: 0;
+    color: #e8fbf8;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* ILUSTRAÇÃO DA COMUNIDADE ESCOLAR */
+.ilustracao-escolas {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 220px;
+    min-height: 185px;
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 24px;
+    background: rgba(255,255,255,.13);
+    backdrop-filter: blur(5px);
+}
+
+.ilustracao-predio {
+    font-size: 86px;
+    line-height: 1.2;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,.15));
+}
+
+.ilustracao-comunidade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 5px;
+    font-size: 30px;
+}
+
+/* APRESENTAÇÃO DA LISTAGEM */
+.introducao-escolas {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 30px 0 8px;
+}
+
+.icone-introducao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 45px;
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: #fff1cc;
+    font-size: 23px;
+}
+
+.introducao-escolas h3 {
+    margin: 0;
+    color: #155e75;
+    font-size: 20px;
+}
+
+.texto-introducao {
+    margin: 0 0 22px;
+    color: #526b75;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* GRADE DE ESCOLAS */
+.grade-escolas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    margin-top: 24px;
+}
+
+/* CARTÕES */
+.cartao-escola {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 205px;
+    padding: 23px;
+    overflow: hidden;
+    border: 1px solid #dcebef;
+    border-left: 5px solid #0d9488;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #ffffff, #f7fcfc);
+    box-shadow: 0 5px 17px rgba(21,94,117,.08);
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.cartao-escola::after {
+    content: "🏫";
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    font-size: 48px;
+    opacity: .09;
+    pointer-events: none;
+}
+
+.cartao-escola:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(21,94,117,.14);
+}
+
+.cartao-escola:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 4px;
+}
+
+.icone-escola {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 15px;
+    border-radius: 14px;
+    background: #e1f3f0;
+    font-size: 25px;
+}
+
+.cartao-escola h3 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 14px;
+    color: #155e75;
+    font-size: 17px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.indicador-acoes {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: #e8f5f3;
+    color: #087b70;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.indicador-acoes.sem-acoes {
+    background: #f1f4f5;
+    color: #687b82;
+}
+
+.seta-escola {
+    margin-top: 13px;
+    color: #0d9488;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* MENSAGENS */
+.mensagem-escolas {
+    grid-column: 1 / -1;
+    padding: 25px;
+    border: 1px solid #dcebef;
+    border-radius: 15px;
+    background: #fff;
+    color: #526b75;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.mensagem-escolas.erro {
+    border-color: #f1d3d3;
+    background: #fff8f8;
+    color: #a33d3d;
+}
+
+/* RETORNO */
+.voltar-escolas {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 11px 18px;
+    border-radius: 9px;
+    background: #155e75;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease;
+}
+
+.voltar-escolas:hover {
+    background: #0d9488;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 700px) {
+    .pagina-escolas {
+        margin: 18px auto 35px;
+        padding: 14px;
+    }
+
+    .banner-escolas {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 23px;
+        min-height: auto;
+        padding: 27px 22px;
+        border-radius: 18px;
+    }
+
+    .banner-escolas-texto {
+        flex-basis: auto;
+    }
+
+    .banner-escolas-texto p {
+        font-size: 15px;
+    }
+
+    .ilustracao-escolas {
+        align-self: center;
+        width: 100%;
+        max-width: 240px;
+        min-height: 160px;
+    }
+
+    .ilustracao-predio {
+        font-size: 75px;
+    }
+
+    .grade-escolas {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .cartao-escola {
+        min-height: 185px;
+        padding: 20px;
+    }
+
+    .introducao-escolas h3 {
+        font-size: 18px;
+    }
+}
+
+@media (min-width: 701px) and (max-width: 950px) {
+    .grade-escolas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .banner-escolas {
+        padding: 30px;
+    }
+
+    .ilustracao-escolas {
+        flex-basis: 180px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cartao-escola,
+    .voltar-escolas {
+        transition: none;
+    }
 }
 </style>
 </head>
@@ -54,32 +366,73 @@ line-height:1.6;
 <body>
 
 <header class="cabecalho">
-<div class="logo">
-<h1>PORTAL EJA EM AÇÃO</h1>
-<p>Educação, participação e transformação</p>
-</div>
+    <div class="logo">
+        <h1>PORTAL EJA EM AÇÃO</h1>
+        <p>Educação, participação e transformação</p>
+    </div>
 
-<nav>
-<a href="index.html">Início</a>
-<a href="acoes.html">Ações</a>
-<a href="materiais.html">Materiais</a>
-</nav>
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="acoes.html">Ações</a>
+        <a href="materiais.html">Materiais</a>
+    </nav>
 </header>
 
 <main class="pagina-escolas">
 
-<h2>Escolas da Rede Municipal</h2>
+    <!-- BANNER EXCLUSIVO DA PÁGINA -->
+    <section class="banner-escolas">
 
-<p>Selecione uma escola para visualizar todas as ações aprovadas.</p>
+        <div class="banner-escolas-texto">
+            <span class="banner-etiqueta-escolas">
+                PORTAL EJA EM AÇÃO
+            </span>
 
-<div id="listaEscolas" class="grade-escolas">
-<p class="mensagem-escolas">Carregando escolas...</p>
-</div>
+            <h2>Nossas Escolas</h2>
+
+            <p>
+                Conheça as instituições que fazem parte da Rede Municipal
+                de Ensino e descubra as experiências pedagógicas
+                desenvolvidas em cada comunidade escolar.
+            </p>
+        </div>
+
+        <div class="ilustracao-escolas" aria-hidden="true">
+            <span class="ilustracao-predio">🏫</span>
+
+            <div class="ilustracao-comunidade">
+                <span>👩‍🏫</span>
+                <span>👨‍🎓</span>
+                <span>📚</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- APRESENTAÇÃO -->
+    <div class="introducao-escolas">
+        <span class="icone-introducao">🏫</span>
+        <h3>Conheça as unidades escolares</h3>
+    </div>
+
+    <p class="texto-introducao">
+        Selecione uma escola para visualizar as ações e experiências
+        pedagógicas aprovadas e publicadas pelos professores.
+    </p>
+
+    <!-- LISTAGEM DINÂMICA -->
+    <div id="listaEscolas" class="grade-escolas">
+        <p class="mensagem-escolas">Carregando escolas...</p>
+    </div>
+
+    <a class="voltar-escolas" href="index.html">
+        ← Voltar à página inicial
+    </a>
 
 </main>
 
 <footer>
-<p>© 2026 Portal EJA em Ação</p>
+    <p>© 2026 Portal EJA em Ação</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -121,11 +474,13 @@ async function carregarEscolas() {
         lista.innerHTML = "";
 
         if (!escolas || escolas.length === 0) {
+
             lista.innerHTML = `
                 <p class="mensagem-escolas">
                     Ainda não há escolas cadastradas.
                 </p>
             `;
+
             return;
         }
 
@@ -140,23 +495,61 @@ async function carregarEscolas() {
             const cartao = document.createElement("div");
             cartao.className = "cartao-escola";
 
+            // Acessibilidade pelo teclado
+            cartao.setAttribute("role", "link");
+            cartao.setAttribute("tabindex", "0");
+            cartao.setAttribute(
+                "aria-label",
+                `Abrir ${escola.nome}. ${quantidade} ações publicadas.`
+            );
+
+            const icone = document.createElement("div");
+            icone.className = "icone-escola";
+            icone.setAttribute("aria-hidden", "true");
+            icone.textContent = "🏫";
+
             const titulo = document.createElement("h3");
             titulo.textContent = escola.nome;
 
-            const descricao = document.createElement("p");
+            const indicador = document.createElement("span");
 
-            descricao.textContent =
+            indicador.className = quantidade > 0
+                ? "indicador-acoes"
+                : "indicador-acoes sem-acoes";
+
+            indicador.textContent =
                 quantidade === 1
-                    ? "1 ação publicada."
-                    : `${quantidade} ações publicadas.`;
+                    ? "✓ 1 ação publicada"
+                    : `✓ ${quantidade} ações publicadas`;
 
+            const seta = document.createElement("span");
+            seta.className = "seta-escola";
+            seta.textContent = "Visualizar escola →";
+
+            cartao.appendChild(icone);
             cartao.appendChild(titulo);
-            cartao.appendChild(descricao);
+            cartao.appendChild(indicador);
+            cartao.appendChild(seta);
 
             // Abre a página da escola usando seu UUID
-            cartao.addEventListener("click", function() {
+            function abrirEscola() {
                 window.location.href =
                     "escola.html?id=" + encodeURIComponent(escola.id);
+            }
+
+            cartao.addEventListener("click", abrirEscola);
+
+            // Permite abrir também pelo teclado
+            cartao.addEventListener("keydown", function(evento) {
+
+                if (
+                    evento.key === "Enter" ||
+                    evento.key === " "
+                ) {
+                    evento.preventDefault();
+                    abrirEscola();
+                }
+
             });
 
             lista.appendChild(cartao);
@@ -168,7 +561,7 @@ async function carregarEscolas() {
         console.error("Erro ao carregar escolas:", erro);
 
         lista.innerHTML = `
-            <p class="mensagem-escolas">
+            <p class="mensagem-escolas erro">
                 Não foi possível carregar as escolas.
                 Tente novamente mais tarde.
             </p>
