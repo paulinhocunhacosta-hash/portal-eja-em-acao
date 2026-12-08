@@ -8,68 +8,389 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
+        /* CONFIGURAÇÃO GERAL */
+        body {
+            background: #eef6f8;
+        }
+
         .pagina-materiais {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 20px;
+            max-width: 1180px;
+            margin: 35px auto 50px;
+            padding: 22px;
         }
 
-        .pagina-materiais h2 {
-            color: #155e75;
-            margin-bottom: 12px;
+        /* BANNER EXCLUSIVO DA BIBLIOTECA PEDAGÓGICA */
+        .banner-materiais {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            min-height: 255px;
+            padding: 35px 40px;
+            margin-bottom: 35px;
+            overflow: hidden;
+            border-radius: 23px;
+            background: linear-gradient(120deg, #155e75 0%, #0d9488 100%);
+            box-shadow: 0 12px 30px rgba(21,94,117,.17);
         }
 
-        .introducao-materiais {
+        .banner-materiais::before,
+        .banner-materiais::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .banner-materiais::before {
+            width: 280px;
+            height: 280px;
+            top: -155px;
+            right: 18%;
+            background: rgba(255,255,255,.10);
+        }
+
+        .banner-materiais::after {
+            width: 220px;
+            height: 220px;
+            right: -65px;
+            bottom: -130px;
+            background: rgba(245,158,11,.22);
+        }
+
+        .banner-materiais-texto {
+            position: relative;
+            z-index: 1;
+            flex: 1 1 480px;
+            max-width: 650px;
+        }
+
+        .etiqueta-materiais {
+            display: inline-block;
+            padding: 7px 13px;
+            margin-bottom: 13px;
+            border: 1px solid rgba(255,255,255,.28);
+            border-radius: 30px;
+            background: rgba(255,255,255,.15);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .banner-materiais h2 {
+            margin: 0 0 13px;
+            color: #fff;
+            font-size: clamp(27px, 4vw, 37px);
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .banner-materiais-texto p {
+            max-width: 570px;
+            margin: 0;
+            color: #e8fbf8;
+            font-size: 16px;
             line-height: 1.7;
-            margin-bottom: 30px;
         }
 
+        /* ILUSTRAÇÃO DOS LIVROS */
+        .ilustracao-materiais {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 225px;
+            min-height: 185px;
+            padding: 17px;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 24px;
+            background: rgba(255,255,255,.13);
+            backdrop-filter: blur(5px);
+        }
+
+        .livros-materiais {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 58px;
+            line-height: 1.3;
+        }
+
+        .elementos-materiais {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 17px;
+            margin-top: 10px;
+            font-size: 29px;
+        }
+
+        /* INTRODUÇÃO */
+        .introducao-materiais {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 30px 0 8px;
+        }
+
+        .icone-introducao {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 45px;
+            width: 45px;
+            height: 45px;
+            border-radius: 14px;
+            background: #fff1cc;
+            font-size: 23px;
+        }
+
+        .introducao-materiais h3 {
+            margin: 0;
+            color: #155e75;
+            font-size: 20px;
+        }
+
+        .texto-introducao {
+            margin: 0 0 25px;
+            color: #526b75;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* GRADE DOS MATERIAIS */
         .lista-materiais {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 23px;
             margin-top: 25px;
         }
 
+        /* CARTÃO DE CADA MATERIAL */
         .cartao-material {
-            background: #ffffff;
-            border-radius: 12px;
-            padding: 22px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 23px;
+            overflow: hidden;
             overflow-wrap: anywhere;
+            border: 1px solid #dcebef;
+            border-top: 5px solid #0d9488;
+            border-radius: 17px;
+            background: linear-gradient(145deg, #ffffff, #f8fcfc);
+            box-shadow: 0 5px 17px rgba(21,94,117,.08);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .cartao-material:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(21,94,117,.14);
+        }
+
+        .icone-material {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 53px;
+            height: 53px;
+            margin-bottom: 16px;
+            border-radius: 15px;
+            background: #e1f3f0;
+            font-size: 28px;
         }
 
         .cartao-material h3 {
+            margin: 0 0 12px;
             color: #155e75;
-            margin-bottom: 12px;
+            font-size: 19px;
+            line-height: 1.45;
         }
 
-        .cartao-material p {
-            line-height: 1.6;
-            margin-bottom: 12px;
-        }
-
-        .botao-material {
+        .categoria-material {
             display: inline-block;
-            background: #0e7490;
-            color: white;
-            padding: 10px 16px;
-            border-radius: 7px;
+            padding: 6px 11px;
+            margin-bottom: 14px;
+            border-radius: 20px;
+            background: #fff1cc;
+            color: #865b08;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .descricao-material {
+            flex: 1;
+            margin: 0 0 17px;
+            color: #526b75;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .documento-material {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 13px;
+            border: 1px solid #e2ebed;
+            border-radius: 10px;
+            background: #f3f8f9;
+            color: #526b75;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .documento-material span {
+            font-size: 21px;
+        }
+
+        /* BOTÃO DO PDF */
+        .botao-material {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 9px;
+            background: #155e75;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
             text-decoration: none;
-            font-weight: bold;
-            margin-top: 8px;
+            cursor: pointer;
+            transition: background .2s ease;
         }
 
         .botao-material:hover {
-            background: #155e75;
+            background: #0d9488;
         }
 
+        .botao-material.indisponivel {
+            background: #87999e;
+            cursor: not-allowed;
+        }
+
+        /* MENSAGENS */
         .mensagem-vazia {
-            background: #f0f9ff;
-            border-left: 4px solid #0e7490;
-            padding: 18px;
-            border-radius: 6px;
-            line-height: 1.6;
+            grid-column: 1 / -1;
+            padding: 25px;
+            border: 1px solid #dcebef;
+            border-left: 5px solid #0d9488;
+            border-radius: 13px;
+            background: #fff;
+            color: #526b75;
+            line-height: 1.7;
+            box-shadow: 0 4px 14px rgba(21,94,117,.05);
+        }
+
+        .mensagem-vazia.erro {
+            border-left-color: #c75b5b;
+            background: #fff8f8;
+            color: #a33d3d;
+        }
+
+        /* LINK DE RETORNO */
+        .voltar-materiais {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 11px 18px;
+            border-radius: 9px;
+            background: #155e75;
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background .2s ease;
+        }
+
+        .voltar-materiais:hover {
+            background: #0d9488;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 700px) {
+            .pagina-materiais {
+                margin: 18px auto 35px;
+                padding: 14px;
+            }
+
+            .banner-materiais {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 23px;
+                min-height: auto;
+                padding: 27px 22px;
+                border-radius: 18px;
+            }
+
+            .banner-materiais-texto {
+                flex-basis: auto;
+            }
+
+            .banner-materiais-texto p {
+                font-size: 15px;
+            }
+
+            .ilustracao-materiais {
+                align-self: center;
+                width: 100%;
+                max-width: 240px;
+                min-height: 155px;
+            }
+
+            .livros-materiais {
+                font-size: 51px;
+            }
+
+            .elementos-materiais {
+                font-size: 26px;
+            }
+
+            .introducao-materiais h3 {
+                font-size: 18px;
+            }
+
+            .lista-materiais {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .cartao-material {
+                padding: 20px;
+            }
+        }
+
+        @media (min-width: 701px) and (max-width: 950px) {
+            .lista-materiais {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .banner-materiais {
+                padding: 30px;
+            }
+
+            .ilustracao-materiais {
+                flex-basis: 185px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cartao-material,
+            .botao-material,
+            .voltar-materiais {
+                transition: none;
+            }
         }
     </style>
 </head>
@@ -90,19 +411,63 @@
     </header>
 
     <main class="pagina-materiais">
-        <h2>Materiais Pedagógicos</h2>
 
-        <p class="introducao-materiais">
-            Este espaço reúne materiais pedagógicos destinados a apoiar
-            o planejamento docente e o desenvolvimento das práticas
-            educativas na Educação de Jovens e Adultos (EJA).
-            Os documentos serão disponibilizados após a aprovação
-            da administração do portal.
+        <!-- BANNER EXCLUSIVO -->
+        <section class="banner-materiais">
+
+            <div class="banner-materiais-texto">
+                <span class="etiqueta-materiais">
+                    PORTAL EJA EM AÇÃO
+                </span>
+
+                <h2>Biblioteca Pedagógica</h2>
+
+                <p>
+                    Um espaço dedicado ao compartilhamento de materiais,
+                    recursos didáticos e conhecimentos que fortalecem
+                    o planejamento e enriquecem as práticas educativas
+                    na Educação de Jovens e Adultos.
+                </p>
+            </div>
+
+            <div class="ilustracao-materiais" aria-hidden="true">
+                <div class="livros-materiais">
+                    <span>📚</span>
+                    <span>📖</span>
+                </div>
+
+                <div class="elementos-materiais">
+                    <span>✏️</span>
+                    <span>📄</span>
+                    <span>💡</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- APRESENTAÇÃO -->
+        <div class="introducao-materiais">
+            <span class="icone-introducao">📚</span>
+            <h3>Materiais disponíveis para consulta</h3>
+        </div>
+
+        <p class="texto-introducao">
+            Explore os recursos pedagógicos disponibilizados pelos
+            educadores e utilize esses materiais como apoio ao
+            desenvolvimento das práticas de ensino e aprendizagem.
         </p>
 
+        <!-- LISTAGEM DINÂMICA -->
         <div id="listaMateriais" class="lista-materiais">
-            <p class="mensagem-vazia">Carregando materiais pedagógicos...</p>
+            <p class="mensagem-vazia">
+                Carregando materiais pedagógicos...
+            </p>
         </div>
+
+        <a href="index.html" class="voltar-materiais">
+            ← Voltar à página inicial
+        </a>
+
     </main>
 
     <footer>
@@ -143,23 +508,39 @@
                     const cartao = document.createElement("article");
                     cartao.className = "cartao-material";
 
+                    const icone = document.createElement("div");
+                    icone.className = "icone-material";
+                    icone.setAttribute("aria-hidden", "true");
+                    icone.textContent = "📚";
+
                     const titulo = document.createElement("h3");
                     titulo.textContent = material.titulo || "Material pedagógico";
 
-                    const categoria = document.createElement("p");
+                    const categoria = document.createElement("span");
+                    categoria.className = "categoria-material";
                     categoria.textContent =
-                        "Categoria: " + (material.categoria || "Geral");
+                        material.categoria || "Categoria geral";
 
                     const descricao = document.createElement("p");
+                    descricao.className = "descricao-material";
                     descricao.textContent =
                         material.descricao || "Material de apoio pedagógico.";
 
-                    const arquivo = document.createElement("p");
-                    arquivo.textContent = "Documento em PDF";
+                    const arquivo = document.createElement("div");
+                    arquivo.className = "documento-material";
+
+                    const iconeArquivo = document.createElement("span");
+                    iconeArquivo.textContent = "📄";
+
+                    const textoArquivo = document.createElement("span");
+                    textoArquivo.textContent = "Documento em PDF";
+
+                    arquivo.appendChild(iconeArquivo);
+                    arquivo.appendChild(textoArquivo);
 
                     const link = document.createElement("a");
                     link.className = "botao-material";
-                    link.textContent = "Abrir ou baixar PDF";
+                    link.textContent = "📥 Abrir ou baixar PDF";
                     link.target = "_blank";
                     link.rel = "noopener noreferrer";
 
@@ -170,11 +551,15 @@
 
                     if (erroUrl || !urlArquivo) {
                         link.textContent = "PDF indisponível";
+                        link.classList.add("indisponivel");
                         link.removeAttribute("href");
+                        link.removeAttribute("target");
+                        link.setAttribute("aria-disabled", "true");
                     } else {
                         link.href = urlArquivo.signedUrl;
                     }
 
+                    cartao.appendChild(icone);
                     cartao.appendChild(titulo);
                     cartao.appendChild(categoria);
                     cartao.appendChild(descricao);
@@ -188,7 +573,7 @@
                 console.error("Erro ao carregar materiais:", erro);
 
                 const mensagem = document.createElement("p");
-                mensagem.className = "mensagem-vazia";
+                mensagem.className = "mensagem-vazia erro";
                 mensagem.textContent =
                     "Não foi possível carregar os materiais neste momento. Tente novamente mais tarde.";
 
