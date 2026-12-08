@@ -300,29 +300,141 @@
         const imagemAmpliada = document.getElementById("imagemAmpliada");
         const botaoFechar = document.getElementById("fecharVisualizador");
 
-        function abrirFoto(url, descricao) {
-            imagemAmpliada.src = url;
-            imagemAmpliada.alt = descricao;
-            visualizador.classList.add("aberto");
-            visualizador.setAttribute("aria-hidden", "false");
-            document.body.style.overflow = "hidden";
-            botaoFechar.focus();
-        }
+        
+const botaoAnterior = document.getElementById("fotoAnterior");
+const botaoProxima = document.getElementById("fotoProxima");
+const contadorFotos = document.getElementById("contadorFotos");
 
-        function fecharFoto() {
-            visualizador.classList.remove("aberto");
-            visualizador.setAttribute("aria-hidden", "true");
-            imagemAmpliada.src = "";
-            document.body.style.overflow = "";
-        }
+let galeriaAtual = [];
+let indiceAtual = 0;
+let descricaoAtual = "";
 
-        botaoFechar.addEventListener("click", fecharFoto);
+let toqueInicialX = 0;
+let toqueInicialY = 0;
 
-        visualizador.addEventListener("click", function (evento) {
-            if (evento.target === visualizador) {
-                fecharFoto();
-            }
-        });
+function atualizarFoto() {
+    if (galeriaAtual.length === 0) return;
+
+    imagemAmpliada.src = galeriaAtual[indiceAtual];
+    imagemAmpliada.alt = descricaoAtual;
+
+    contadorFotos.textContent =
+        `Foto ${indiceAtual + 1} de ${galeriaAtual.length}`;
+
+    const temMaisDeUmaFoto = galeriaAtual.length > 1;
+
+    botaoAnterior.hidden = !temMaisDeUmaFoto;
+    botaoProxima.hidden = !temMaisDeUmaFoto;
+    contadorFotos.hidden = !temMaisDeUmaFoto;
+}
+
+function abrirFoto(fotos, indice, descricao) {
+    galeriaAtual = fotos;
+    indiceAtual = indice;
+    descricaoAtual = descricao;
+
+    atualizarFoto();
+
+    visualizador.classList.add("aberto");
+    visualizador.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    botaoFechar.focus();
+}
+
+function fecharFoto() {
+    visualizador.classList.remove("aberto");
+    visualizador.setAttribute("aria-hidden", "true");
+
+    imagemAmpliada.src = "";
+
+    document.body.style.overflow = "";
+
+    galeriaAtual = [];
+    indiceAtual = 0;
+}
+
+function proximaFoto() {
+    if (galeriaAtual.length <= 1) return;
+
+    indiceAtual =
+        (indiceAtual + 1) % galeriaAtual.length;
+
+    atualizarFoto();
+}
+
+function fotoAnterior() {
+    if (galeriaAtual.length <= 1) return;
+
+    indiceAtual =
+        (indiceAtual - 1 + galeriaAtual.length) %
+        galeriaAtual.length;
+
+    atualizarFoto();
+}
+
+// Botões de navegação
+botaoAnterior.addEventListener("click", fotoAnterior);
+botaoProxima.addEventListener("click", proximaFoto);
+
+botaoFechar.addEventListener("click", fecharFoto);
+
+// Fecha ao clicar fora da fotografia
+visualizador.addEventListener("click", function (evento) {
+    if (evento.target === visualizador) {
+        fecharFoto();
+    }
+});
+
+// Navegação pelo teclado
+document.addEventListener("keydown", function (evento) {
+    if (!visualizador.classList.contains("aberto")) return;
+
+    if (evento.key === "Escape") {
+        fecharFoto();
+    }
+
+    if (evento.key === "ArrowRight") {
+        evento.preventDefault();
+        proximaFoto();
+    }
+
+    if (evento.key === "ArrowLeft") {
+        evento.preventDefault();
+        fotoAnterior();
+    }
+});
+
+// Detecta o início do gesto no celular
+visualizador.addEventListener("touchstart", function (evento) {
+    if (!visualizador.classList.contains("aberto")) return;
+
+    toqueInicialX = evento.changedTouches[0].screenX;
+    toqueInicialY = evento.changedTouches[0].screenY;
+}, { passive: true });
+
+// Detecta o movimento do dedo
+visualizador.addEventListener("touchend", function (evento) {
+    if (!visualizador.classList.contains("aberto")) return;
+
+    const toqueFinalX = evento.changedTouches[0].screenX;
+    const toqueFinalY = evento.changedTouches[0].screenY;
+
+    const diferencaX = toqueFinalX - toqueInicialX;
+    const diferencaY = toqueFinalY - toqueInicialY;
+
+    // Ignora movimentos predominantemente verticais
+    if (Math.abs(diferencaX) < 50) return;
+    if (Math.abs(diferencaX) < Math.abs(diferencaY)) return;
+
+    if (diferencaX < 0) {
+        proximaFoto();
+    } else {
+        fotoAnterior();
+    }
+}, { passive: true });
+
 
         document.addEventListener("keydown", function (evento) {
             if (
@@ -475,22 +587,25 @@
                         })
                     );
 
-                    resultadosFotos.forEach(url => {
+                   
+const fotosValidas = resultadosFotos.filter(url => url);
 
-                        if (!url) return;
+fotosValidas.forEach((url, indice) => {
 
-                        const imagem = document.createElement("img");
-                        imagem.src = url;
-                        imagem.alt = "Foto da ação: " + (acao.titulo || "");
-                        imagem.loading = "lazy";
+    const imagem = document.createElement("img");
 
-                        imagem.addEventListener("click", function () {
-                            abrirFoto(url, imagem.alt);
-                        });
+    imagem.src = url;
+    imagem.alt = "Foto da ação: " + (acao.titulo || "");
+    imagem.loading = "lazy";
 
-                        galeria.appendChild(imagem);
+    imagem.addEventListener("click", function () {
+        abrirFoto(fotosValidas, indice, imagem.alt);
+    });
 
-                    });
+    galeria.appendChild(imagem);
+
+});
+
 
                     if (galeria.childElementCount > 0) {
                         cartao.appendChild(galeria);
