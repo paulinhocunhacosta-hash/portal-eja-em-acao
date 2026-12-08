@@ -668,7 +668,7 @@ async function abrirEdicaoAcao(acao) {
 
     acaoEmEdicao = acao;
 
-    mensagemEdicao("", "");
+    mensagem(mensagemEdicao, "", true);
 
     document.getElementById("editarTitulo").value = acao.titulo || "";
     document.getElementById("editarProfessor").value = acao.professor || "";
@@ -836,7 +836,7 @@ document.getElementById("botaoCancelarEdicao").addEventListener(
         modalEdicao.hidden = true;
         acaoEmEdicao = null;
         formEditarAcao.reset();
-        mensagemEdicao("", "");
+        mensagem(mensagemEdicao, "", true);
     }
 );
 
