@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -726,7 +727,8 @@
 
         try {
 
-            // Busca somente as ações aprovadas
+            // Busca somente as ações aprovadas,
+            // ordenadas pela data de recebimento/publicação.
             const { data: acoes, error } = await supabaseClient
                 .from("acoes")
                 .select(`
@@ -738,10 +740,12 @@
                     data_acao,
                     descricao,
                     fotos,
-                    documento_url
+                    documento_url,
+                    criado_em
                 `)
                 .eq("status", "aprovada")
-                .order("data_acao", { ascending: false });
+                .order("criado_em", { ascending: false, nullsFirst: false })
+                .order("id", { ascending: false });
 
             if (error) {
                 throw error;
