@@ -94,6 +94,24 @@
             }
         }
 
+        /* ANIMAÇÃO DE DESTAQUE DO TÍTULO PRINCIPAL */
+
+        .banner-conteudo > h2 {
+            animation: pulsacao-titulo 0.8s ease-in-out infinite;
+            transform-origin: left center;
+            will-change: transform;
+        }
+
+        @keyframes pulsacao-titulo {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.35);
+            }
+        }
+
         .chamada-cadastro-animada .botao-cadastro {
             position: relative;
             z-index: 2;
@@ -119,6 +137,10 @@
                 font-size: 0.92rem;
                 text-align: center;
             }
+
+            .banner-conteudo > h2 {
+                transform-origin: left center;
+            }
         }
 
         /* RESPEITA A PREFERÊNCIA POR MENOS MOVIMENTO */
@@ -126,7 +148,8 @@
         @media (prefers-reduced-motion: reduce) {
             .personagem-apontando,
             .personagem-apontando .braco-animado,
-            .personagem-apontando .mao-animada {
+            .personagem-apontando .mao-animada,
+            .banner-conteudo > h2 {
                 animation: none;
             }
         }
